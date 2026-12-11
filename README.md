@@ -99,7 +99,7 @@ InstruNet-AI/
 
 ### 1️⃣ Clone Repository
 
-git clone https://github.com/YashHaval/InstruNet-AI.git
+git clone https://github.com/Vaibhavsinghbana/InstruNet-AI
 
 cd instrunet-ai
 
