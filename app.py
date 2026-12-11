@@ -52,7 +52,7 @@ MODEL_URL = "https://github.com/Vaibhavsinghbana/InstruNet-AI/releases/download/
 
 os.makedirs(MODEL_DIR, exist_ok=True)
 
-if not os.path.exists(MODEL_PATH):
+if True:
     print("Downloading trained model...")
     urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
 
