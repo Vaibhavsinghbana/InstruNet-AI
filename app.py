@@ -40,14 +40,32 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # ================= LOAD MODEL =================
+
+import urllib.request
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "model", "best_resnet18_irmas.pth")
+
+MODEL_DIR = os.path.join(BASE_DIR, "Model")
+MODEL_PATH = os.path.join(MODEL_DIR, "best_resnet18_irmas.pth")
+
+MODEL_URL = "https://github.com/Vaibhavsinghbana/InstruNet-AI/releases/download/v1.0.0/best_resnet18_irmas.pth"
+
+os.makedirs(MODEL_DIR, exist_ok=True)
+
+if not os.path.exists(MODEL_PATH):
+    print("Downloading trained model...")
+    urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
 
 model = models.resnet18(weights=None)
 model.fc = nn.Linear(model.fc.in_features, 11)
-model.load_state_dict(torch.load(MODEL_PATH, map_location=device))
+
+model.load_state_dict(
+    torch.load(MODEL_PATH, map_location=device)
+)
+
 model.to(device)
 model.eval()
+
 
 # ================= LABELS =================
 INSTRUMENTS = [
